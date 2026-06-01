@@ -1,0 +1,2 @@
+org.eclipse.edc.datagora.runtime.SeedStsKeysExtension
+org.eclipse.edc.datagora.runtime.BearerJwtIdentityExtension

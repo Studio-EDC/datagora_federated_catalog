@@ -1,0 +1,37 @@
+web.http.port=8181
+web.http.path=/api
+web.http.catalog.port=8183
+web.http.catalog.path=/api/catalog
+web.http.version.port=8184
+web.http.version.path=/api/version
+
+edc.participant.id=did:web:api.edcstudio.datagora.eu:participants:federated-catalog
+edc.iam.issuer.id=did:web:api.edcstudio.datagora.eu:participants:federated-catalog
+
+# Datagora node directory
+edc.datagora.catalog.base-url=https://api.edcstudio.datagora.eu
+edc.datagora.catalog.api-key=replace-me
+edc.datagora.catalog.target-nodes-path=/federated-catalog/target-nodes
+edc.datagora.catalog.refresh.seconds=60
+edc.datagora.catalog.connect-timeout.seconds=10
+edc.datagora.catalog.read-timeout.seconds=30
+
+# Federated catalog cache
+edc.catalog.cache.execution.period.seconds=60
+edc.catalog.cache.execution.delay.seconds=0
+
+# Shared key material already used by Datagora connectors / identity hub
+edc.iam.sts.privatekey.alias=shared-private-key
+edc.iam.sts.publickey.id=shared-key
+
+# Real DCP / STS client configuration
+# These values do not exist today in the current Datagora stack and must point
+# to a real OAuth/STS service.
+edc.iam.sts.oauth.token.url=https://replace-me.example/token
+edc.iam.sts.oauth.client.id=federated-catalog
+edc.iam.sts.oauth.client.secret.alias=fc-sts-client-secret
+
+# Shared HashiCorp Vault used in EDC_Studio
+edc.vault.hashicorp.url=http://edc_identity_hub_vault:8200
+edc.vault.hashicorp.token=replace-me
+edc.vault.hashicorp.secrets.path=secret/data/

@@ -1,0 +1,19 @@
+services:
+  datagora-federated-catalog:
+    build:
+      context: ./launchers/catalog-dcp
+      dockerfile: Dockerfile
+    image: datagora/catalog-dcp:local
+    container_name: datagora_federated_catalog
+    ports:
+      - "8181:8181"
+      - "8183:8183"
+    volumes:
+      - ./dataspaceconnector-configuration.properties:/app/dataspaceconnector-configuration.properties:ro
+    networks:
+      - edc_network
+    restart: unless-stopped
+
+networks:
+  edc_network:
+    external: true

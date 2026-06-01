@@ -1,0 +1,22 @@
+FROM eclipse-temurin:17-jre-jammy
+
+ARG JVM_ARGS=""
+
+RUN apt update \
+  && apt install -y curl \
+  && rm -rf /var/cache/apt/archives /var/lib/apt/lists
+
+WORKDIR /app
+
+COPY ./build/libs/fc.jar /app
+
+EXPOSE 8181
+EXPOSE 8183
+
+ENV WEB_HTTP_PORT="8181"
+ENV WEB_HTTP_PATH="/api"
+
+HEALTHCHECK --interval=5s --timeout=5s --retries=10 CMD curl --fail http://localhost:8181/api/check/health
+
+ENV ENV_JVM_ARGS=$JVM_ARGS
+ENTRYPOINT [ "sh", "-c", "exec java $ENV_JVM_ARGS -jar fc.jar" ]
